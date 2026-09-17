@@ -42,6 +42,7 @@
   "dependencies": {
     "@sequelize/core": "workspace:*",
     "@sequelize/utils": "workspace:*",
+    "dayjs": "^1.11.23",
     "snowflake-sdk": "^3.5.0"
   }
 }
