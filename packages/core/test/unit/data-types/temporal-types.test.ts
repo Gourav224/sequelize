@@ -57,7 +57,7 @@ describe('DataTypes.DATE', () => {
       expectsql(type.escape(new Date('2022-01-01T12:13:14.123Z')), {
         default: `'2022-01-01 12:13:14.123 +00:00'`,
         'mariadb mysql': `'2022-01-01 12:13:14'`,
-        'db2 ibmi snowflake': `'2022-01-01 12:13:14.123'`,
+        'db2 ibmi': `'2022-01-01 12:13:14.123'`,
         mssql: `N'2022-01-01 12:13:14.123 +00:00'`,
         oracle: `TO_TIMESTAMP_TZ('2022-01-01 12:13:14.123 +00:00', 'YYYY-MM-DD HH24:MI:SS.FFTZH:TZM')`,
       });
@@ -67,7 +67,7 @@ describe('DataTypes.DATE', () => {
       expectsql(type.escape('2022-01-01T12:13:14.123Z'), {
         default: `'2022-01-01 12:13:14.123 +00:00'`,
         'mariadb mysql': `'2022-01-01 12:13:14'`,
-        'db2 ibmi snowflake': `'2022-01-01 12:13:14.123'`,
+        'db2 ibmi': `'2022-01-01 12:13:14.123'`,
         mssql: `N'2022-01-01 12:13:14.123 +00:00'`,
         oracle: `TO_TIMESTAMP_TZ('2022-01-01 12:13:14.123 +00:00', 'YYYY-MM-DD HH24:MI:SS.FFTZH:TZM')`,
       });
@@ -77,7 +77,7 @@ describe('DataTypes.DATE', () => {
       expectsql(type.escape(0), {
         default: `'1970-01-01 00:00:00.000 +00:00'`,
         'mariadb mysql': `'1970-01-01 00:00:00'`,
-        'db2 ibmi snowflake': `'1970-01-01 00:00:00.000'`,
+        'db2 ibmi': `'1970-01-01 00:00:00.000'`,
         mssql: `N'1970-01-01 00:00:00.000 +00:00'`,
         oracle: `TO_TIMESTAMP_TZ('1970-01-01 00:00:00.000 +00:00', 'YYYY-MM-DD HH24:MI:SS.FFTZH:TZM')`,
       });
@@ -222,7 +222,7 @@ describe('DataTypes.DATE', () => {
       expectPerDialect(() => type.toBindableValue(new Date('1969-07-20T20:17:40.123Z')), {
         default: '1969-07-20 20:17:40.123 +00:00',
         'mariadb mysql': '1969-07-20 20:17:40',
-        'db2 ibmi snowflake': '1969-07-20 20:17:40.123',
+        'db2 ibmi': '1969-07-20 20:17:40.123',
       });
     });
 
@@ -235,13 +235,11 @@ describe('DataTypes.DATE', () => {
         expectPerDialect(() => offsetType.toBindableValue(new Date('2022-01-01T12:13:14.123Z')), {
           default: '2022-01-01 17:43:14.123 +05:30',
           'mariadb mysql': '2022-01-01 17:43:14',
-          snowflake: '2022-01-01 17:43:14.123',
         });
 
         expectPerDialect(() => offsetType.toBindableValue(new Date('1969-07-20T20:17:40.123Z')), {
           default: '1969-07-21 01:47:40.123 +05:30',
           'mariadb mysql': '1969-07-21 01:47:40',
-          snowflake: '1969-07-21 01:47:40.123',
         });
       });
 
@@ -254,7 +252,6 @@ describe('DataTypes.DATE', () => {
           expectPerDialect(() => offsetType.toBindableValue(new Date('2022-01-01T12:13:14.123Z')), {
             default: '2022-01-01 17:13:14.123 +05:00',
             'mariadb mysql': '2022-01-01 17:13:14',
-            snowflake: '2022-01-01 17:13:14.123',
           });
         });
       }
@@ -267,7 +264,6 @@ describe('DataTypes.DATE', () => {
         expectPerDialect(() => positiveType.toBindableValue(new Date('2022-01-01T12:13:14.123Z')), {
           default: '2022-01-01 12:28:14.123 +00:15',
           'mariadb mysql': '2022-01-01 12:28:14',
-          snowflake: '2022-01-01 12:28:14.123',
         });
 
         const negativeType = DataTypes.DATE().toDialectDataType(
@@ -277,7 +273,6 @@ describe('DataTypes.DATE', () => {
         expectPerDialect(() => negativeType.toBindableValue(new Date('2022-01-01T12:13:14.123Z')), {
           default: '2022-01-01 11:58:14.123 -00:15',
           'mariadb mysql': '2022-01-01 11:58:14',
-          snowflake: '2022-01-01 11:58:14.123',
         });
       });
 
@@ -296,7 +291,6 @@ describe('DataTypes.DATE', () => {
           expectPerDialect(() => offsetType.toBindableValue(new Date('2022-03-13T06:30:00.000Z')), {
             default: '2022-03-13 12:00:00.000 +05:30',
             'mariadb mysql': '2022-03-13 12:00:00',
-            snowflake: '2022-03-13 12:00:00.000',
           });
         } finally {
           process.env.TZ = processTimeZone;
@@ -311,13 +305,11 @@ describe('DataTypes.DATE', () => {
         expectPerDialect(() => namedType.toBindableValue(new Date('2022-01-01T12:13:14.123Z')), {
           default: '2022-01-01 07:13:14.123 -05:00',
           'mariadb mysql': '2022-01-01 07:13:14',
-          snowflake: '2022-01-01 07:13:14.123',
         });
 
         expectPerDialect(() => namedType.toBindableValue(new Date('2022-07-01T12:13:14.123Z')), {
           default: '2022-07-01 08:13:14.123 -04:00',
           'mariadb mysql': '2022-07-01 08:13:14',
-          snowflake: '2022-07-01 08:13:14.123',
         });
       });
     }
